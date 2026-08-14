@@ -1,37 +1,9 @@
-from fastapi import FastAPI, HTTPException, Query
-from pydantic import BaseModel, Field
-import math
-import time
+from fastapi import FastAPI
+from app.routers import calculator
 
 app = FastAPI(title="Calculator System")
 
-calculation_history = []
-
-class AddRequest(BaseModel):
-    a: float
-    b: float
-
-class SubtractRequest(BaseModel):
-    a: float
-    b: float
-
-class MultiplyRequest(BaseModel):
-    a: float
-    b: float
-
-class DivideRequest(BaseModel):
-    a: float
-    b: float
-
-class PowerRequest(BaseModel):
-    base: float
-    exponent: float
-
-class SqrtRequest(BaseModel):
-    number: float
-
-class FactorialRequest(BaseModel):
-    n: int = Field(..., ge=0)
+app.include_router(calculator.router)
 
 @app.get("/health")
 def health():
